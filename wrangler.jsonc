@@ -1,0 +1,43 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lamplight-digital",
+  "main": "@tanstack/react-start/server-entry",
+  "compatibility_date": "2026-12-01",
+  // The site check fetches addresses typed in by strangers, so make sure
+  // fetch() only ever goes out over the public internet.
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "observability": { "enabled": true },
+
+  // Enquiries from the contact form. No database_id: Wrangler creates the
+  // database on the first deploy.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "lamplight-digital",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // Can only ever send to our own inbox.
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "allowed_destination_addresses": ["contact@lamplightdigital.co.uk"]
+    }
+  ],
+
+  // Requests per visitor, per minute. namespace_id must be unique in the
+  // Cloudflare account.
+  "ratelimits": [
+    {
+      "name": "ENQUIRY_LIMIT",
+      "namespace_id": "71001",
+      "simple": { "limit": 3, "period": 60 }
+    },
+    {
+      "name": "SITE_CHECK_LIMIT",
+      "namespace_id": "71002",
+      "simple": { "limit": 6, "period": 60 }
+    }
+  ]
+}

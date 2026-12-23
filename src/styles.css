@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Abordage-Regular";
-  src: url("Abordage-Regular.woff2") format("woff2");
+  src: url("/Abordage-Regular.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -39,7 +39,7 @@
 
 html {
   scroll-behavior: smooth;
-  /* Fallback offset for the sticky nav; scripts.js sets the exact
+  /* Fallback offset for the sticky nav; SiteNav sets the exact
      measured value. */
   scroll-padding-top: 4.5rem;
 }
@@ -193,7 +193,8 @@ img {
    awkwardly; drop the wordmark and keep the lamp so everything
    stays on a single line. */
 @media (max-width: 480px) {
-  .brand-name {
+  .brand-name,
+  .nav-links .nav-extra {
     display: none;
   }
 }
@@ -301,7 +302,7 @@ h2 {
 /* ---- Project cards ---- */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
   gap: 1.75rem;
 }
 
@@ -349,6 +350,34 @@ h2 {
   opacity: 1;
 }
 
+/* The first project gets a full row, picture beside words. */
+@media (min-width: 800px) {
+  .project-card:first-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+  }
+
+  .project-card:first-child .project-preview {
+    border-bottom: 0;
+    border-right: 2px solid var(--line);
+  }
+
+  .project-card:first-child .project-info {
+    justify-content: center;
+    padding: 2rem;
+  }
+
+  .project-card:first-child .project-info h3 {
+    font-size: 1.9rem;
+  }
+
+  .project-card:first-child .project-info p:not(.project-meta) {
+    flex: none;
+    font-size: 1.05rem;
+  }
+}
+
 .project-info {
   display: flex;
   flex-direction: column;
@@ -379,12 +408,232 @@ h2 {
   font-size: 0.95rem;
 }
 
+/* ---- Services ---- */
+.services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  column-gap: 3rem;
+  margin: 1.5rem 0 0;
+}
+
+.service {
+  padding: 1.1rem 0 1.2rem;
+  border-top: 2px solid var(--line);
+}
+
+.service:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.service dt {
+  font-family: "Abordage-Regular", "Georgia", serif;
+  font-size: 1.35rem;
+  line-height: 1.15;
+  color: var(--ink-strong);
+  margin-bottom: 0.35rem;
+}
+
+.service dd {
+  margin: 0;
+}
+
+/* ---- Panels and forms ---- */
+.panel {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 5px 5px 0 var(--shadow-hard);
+}
+
+.panel p {
+  margin: 0;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.95rem;
+  color: var(--ink-strong);
+}
+
+.optional,
+.form-note {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+input,
+textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0.6rem 0.8rem;
+  border: 2px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.5;
+}
+
+textarea {
+  resize: vertical;
+}
+
+::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+button.btn {
+  cursor: pointer;
+}
+
+button.btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+  transform: none;
+  box-shadow: 4px 4px 0 var(--shadow-hard);
+}
+
+.enquiry-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 1.1rem 1.25rem;
+}
+
+.field-wide {
+  grid-column: 1 / -1;
+}
+
+.form-end {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+}
+
+.form-error {
+  margin: 0;
+  color: var(--ink-strong);
+  font-weight: bold;
+}
+
+.form-error:empty {
+  display: none;
+}
+
+.form-error:not(:empty) {
+  padding-left: 0.8rem;
+  border-left: 6px solid var(--accent);
+}
+
+/* Bait for spam bots, out of sight for everyone else. */
+.trap {
+  position: absolute;
+  left: -9999px;
+}
+
+/* ---- Site check ---- */
+.page {
+  padding-top: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.page h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.check-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  align-items: center;
+  gap: 1.5rem 3rem;
+}
+
+.page .check-form {
+  max-width: 36rem;
+}
+
+.check-row {
+  display: flex;
+  gap: 0.9rem;
+}
+
+.check-row .btn {
+  flex: none;
+}
+
+.check-output {
+  margin-top: 2.5rem;
+}
+
+.check-output h2 {
+  overflow-wrap: anywhere;
+}
+
+.check-status {
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
+
+.checks {
+  list-style: none;
+  margin: 1.5rem 0;
+  padding: 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.check {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 1.1rem;
+  align-items: start;
+  padding: 1rem 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+.check h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.2rem;
+}
+
+.check p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.check-tag {
+  padding: 0.1rem 0;
+  border: 2px solid var(--line-soft);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.check-todo .check-tag {
+  border-color: var(--line);
+  background: var(--accent);
+  color: #1d1305;
+}
+
+.check-output .hero-actions {
+  margin-top: 1.75rem;
+}
+
 /* ---- About ---- */
 #about p {
   max-width: 44rem;
 }
 
 /* ---- Contact ---- */
+.contact-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  align-items: start;
+  gap: 2rem 3rem;
+}
+
 .contact-section p {
   max-width: 44rem;
 }
