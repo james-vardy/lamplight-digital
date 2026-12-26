@@ -59,7 +59,7 @@ async function send(enquiry: Enquiry): Promise<boolean> {
       to: INBOX,
       from: SENDER,
       replyTo: { email: enquiry.email, name: enquiry.name },
-      subject: `Website enquiry from ${enquiry.name}`,
+      subject: `${__STAGING__ ? "[Staging] " : ""}Website enquiry from ${enquiry.name}`,
       text: [
         `Name: ${enquiry.name}`,
         `Email: ${enquiry.email}`,

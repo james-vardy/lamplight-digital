@@ -12,8 +12,11 @@
     "test": "vitest run",
     "typecheck": "wrangler types && tsc --noEmit",
     "db:migrate:local": "wrangler d1 migrations apply DB --local",
-    "db:migrate": "wrangler d1 migrations apply DB --remote",
-    "deploy": "npm run build && wrangler deploy"
+    "check": "npm run typecheck && npm test",
+    "build:staging": "npm run check && CLOUDFLARE_ENV=staging vite build",
+    "deploy:staging": "wrangler deploy --env staging && wrangler d1 migrations apply DB --remote --env staging",
+    "build:production": "npm run check && CLOUDFLARE_ENV=production vite build",
+    "deploy:production": "wrangler deploy --env production && wrangler d1 migrations apply DB --remote --env production"
   },
   "dependencies": {
     "@tanstack/react-router": "^1.172.0",

@@ -21,6 +21,8 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      // Keep the staging copy out of search results.
+      ...(__STAGING__ ? [{ name: "robots", content: "noindex" }] : []),
       {
         property: "og:image",
         content: "https://lamplightdigital.co.uk/og-image.png",

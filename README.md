@@ -48,26 +48,48 @@ Add the screenshot to `public/previews/` and an entry to
 | Rate limiting | Stops the form and the website check being abused |
 | HTMLRewriter | Reads pages for the website check |
 
-### First deploy
+Local development, staging and production each have their own database.
 
-1. In the Cloudflare dashboard, onboard `lamplightdigital.co.uk` under
-   **Compute > Email Service > Email Sending**. Until then enquiries are saved
-   but not emailed.
-2. Deploy, which also creates the database, then add its tables:
+## Branches
 
-   ```bash
-   npm run deploy
-   npm run db:migrate
-   ```
+| Branch | Where it goes |
+| --- | --- |
+| `dev` | Nowhere. This is where work happens |
+| `staging` | <https://staging.lamplightdigital.co.uk> |
+| `production` | <https://lamplightdigital.co.uk> |
 
-3. Try it on the `workers.dev` address, then add `lamplightdigital.co.uk` to
-   the Worker as a custom domain.
+Work on `dev`, merge `dev` into `staging` to check it, then merge `staging`
+into `production` to put it live. Cloudflare builds and deploys the last two
+on every push, and stops if the types or tests fail. Staging is hidden from
+search engines, and its enquiry emails start with "[Staging]".
 
-After that, `npm run deploy` is enough, plus `npm run db:migrate` whenever
-there's a new file in `migrations/`.
+## Cloudflare setup
 
-To see enquiries that were saved but not emailed:
+Do this for staging now, and for production when you're ready to go live. In the Cloudflare dashboard go to
+**Workers & Pages**, create an application, and import this repository:
+
+| Setting | Staging | Production |
+| --- | --- | --- |
+| Name | `lamplight-digital-staging` | `lamplight-digital-production` |
+| Production branch | `staging` | `production` |
+| Build command | `npm run build:staging` | `npm run build:production` |
+| Deploy command | `npm run deploy:staging` | `npm run deploy:production` |
+| Preview builds | Off | Off |
+
+The build token Cloudflare creates can't use D1, so the first build fails at the
+deploy step. Add **Account > D1 > Edit** to that token under **My Profile > API
+Tokens**, then retry the build.
+
+> [!WARNING]
+> The first production deploy moves `lamplightdigital.co.uk` from the old
+> Cloudflare Pages site to the new Worker, without asking. Don't merge into
+> `production` until staging looks right. Keep the Pages project around until
+> you're happy, in case you need to go back.
+
+For enquiry emails, onboard `lamplightdigital.co.uk` under **Compute > Email
+Service > Email Sending**. Until then enquiries are saved but not emailed. To
+see those:
 
 ```bash
-npx wrangler d1 execute DB --remote --command "SELECT * FROM enquiries WHERE emailed = 0"
+npx wrangler d1 execute DB --remote --env production --command "SELECT * FROM enquiries WHERE emailed = 0"
 ```
